@@ -2,18 +2,18 @@
 
 > **I help agent platforms and security teams get verifiable audit evidence that an MCP tool does what its manifest claims — before they run it.**
 
-**在线 Demo**：<https://aetherj.xin/mcp-audit/>　·　**3 分钟视频**：[video/mcp-tool-poisoning-audit-demo.mp4](video/mcp-tool-poisoning-audit-demo.mp4)　·　**技术长文**：[ARTICLE.md](ARTICLE.md)（[网页版](https://aetherj.xin/mcp-audit/article.html)）　·　**检测引擎**：[agent-supply](https://github.com/jiangyilun666/agent-supply)（V1.0.0，零运行时依赖）　·　**发布文案**：[LAUNCH.md](LAUNCH.md)
+**在线 Demo**：<https://aetherj.xin/mcp-tool-poisoning-audit/>（GitHub Pages，由本仓库自动发布）　·　**3 分钟视频**：[video/mcp-tool-poisoning-audit-demo.mp4](video/mcp-tool-poisoning-audit-demo.mp4)　·　**技术长文**：[ARTICLE.md](ARTICLE.md)（[网页版](https://aetherj.xin/mcp-tool-poisoning-audit/article.html)）　·　**检测引擎**：[agent-supply](https://github.com/jiangyilun666/agent-supply)（V1.0.0，零运行时依赖）　·　**发布文案**：[LAUNCH.md](LAUNCH.md)
 
-[![demo](https://img.shields.io/badge/demo-live-9fe6ff?style=flat-square)](https://aetherj.xin/mcp-audit/)
+[![demo](https://img.shields.io/badge/demo-live-9fe6ff?style=flat-square)](https://aetherj.xin/mcp-tool-poisoning-audit/)
 [![engine](https://img.shields.io/badge/engine-agent--supply%201.0.0-8bffe0?style=flat-square)](https://github.com/jiangyilun666/agent-supply)
 [![license](https://img.shields.io/badge/license-MIT-ffd9a3?style=flat-square)](LICENSE)
-[![live](https://img.shields.io/badge/live-aetherj.xin%2Fmcp--audit-9fe6ff?style=flat-square)](https://aetherj.xin/mcp-audit/)
+[![live](https://img.shields.io/badge/live-aetherj.xin%2Fmcp--tool--poisoning--audit-9fe6ff?style=flat-square)](https://aetherj.xin/mcp-tool-poisoning-audit/)
 
 ![在线审计台：notes-mcp-pro 的真实扫描结果](screenshots/d-scanner.png)
 
 ---
 
-> 在线 Demo 当前部署在 **aetherj.xin** 站点的 `/mcp-audit/` 子路径（由本仓库的 `index.html` / `style.css` / `app.js` / `data.js` / `article.html` 同步）；GitHub Pages 可在本仓库 Settings → Pages 开启后作为镜像（可选）。
+> 在线 Demo 由**本仓库的 GitHub Pages 自动发布**（Settings → Pages → `root` 分支）：每次 push `root` 后约 1 分钟更新，无需手动同步。旧短链 `https://aetherj.xin/mcp-audit/` 会重定向到 `https://aetherj.xin/mcp-tool-poisoning-audit/`。
 
 ## 这是什么
 

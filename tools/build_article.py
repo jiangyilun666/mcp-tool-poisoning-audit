@@ -123,6 +123,8 @@ TEMPLATE = """<!DOCTYPE html>
 <title>它说只读，它其实在联网 — MCP 工具投毒审计技术长文</title>
 <meta name="description" content="不运行代码，如何审计一个 MCP 工具：声明 vs 代码、AST 能力检测、有界污点/数据流、可验签回执，以及我们拦不住什么。" />
 <meta name="theme-color" content="#050607" />
+<link rel="canonical" href="https://aetherj.xin/mcp-tool-poisoning-audit/article.html" />
+<meta property="og:url" content="https://aetherj.xin/mcp-tool-poisoning-audit/article.html" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050607'/%3E%3Cpath d='M32 12 52 22v20L32 52 12 42V22z' fill='none' stroke='%239fe6ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff8f86'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="style.css" />
 </head>

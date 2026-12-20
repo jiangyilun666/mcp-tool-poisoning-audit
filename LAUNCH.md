@@ -3,9 +3,9 @@
 **一句话价值主张**：我让 Agent 平台与安全团队，在运行任何 MCP 工具之前，拿到一份可验证的审计证据：它宣称的权限，和它代码里真正做的事是否一致。
 
 **链接**
-- 在线 Demo：<https://aetherj.xin/mcp-audit/>
+- 在线 Demo：<https://aetherj.xin/mcp-tool-poisoning-audit/>
 - 仓库：<https://github.com/jiangyilun666/mcp-tool-poisoning-audit>
-- 技术长文：<https://aetherj.xin/mcp-audit/article.html>
+- 技术长文：<https://aetherj.xin/mcp-tool-poisoning-audit/article.html>
 - 3 分钟视频：仓库 `video/mcp-tool-poisoning-audit-demo.mp4`
 - 引擎：<https://github.com/jiangyilun666/agent-supply>
 
@@ -26,13 +26,13 @@
 > - 污点/数据流：**2 条**——`query → urllib.request.urlopen`、`query → subprocess.run`
 > - 回执：`verdict=fail` + Ed25519 签名，可离线验签
 >
-> 做了个在线 Demo（纯静态，结果全部来自真实运行，样本 / 原始 JSON / 复跑命令都在仓库里）：<https://aetherj.xin/mcp-audit/>
+> 做了个在线 Demo（纯静态，结果全部来自真实运行，样本 / 原始 JSON / 复跑命令都在仓库里）：<https://aetherj.xin/mcp-tool-poisoning-audit/>
 >
 > 里面可以：选样本看扫描过程、看每条 finding 的源码位置、看 `attestation` digest/验签命令；也可以贴自己的 Python 片段，勾选声明权限，看是否一致（这一区是浏览器内正则启发式，已明确标注不是真实引擎）。
 >
 > 诚实边界也说清楚：静态分析有界（混淆/native/反射会漏）、不检测工具描述里的提示词注入、不验证发布者身份、签名是参考级实现、样本是合成的——不是第三方审计，也不构成安全认证。
 >
-> 在线 Demo：<https://aetherj.xin/mcp-audit/>　源码：<https://github.com/jiangyilun666/mcp-tool-poisoning-audit>　引擎：<https://github.com/jiangyilun666/agent-supply>
+> 在线 Demo：<https://aetherj.xin/mcp-tool-poisoning-audit/>　源码：<https://github.com/jiangyilun666/mcp-tool-poisoning-audit>　引擎：<https://github.com/jiangyilun666/agent-supply>
 >
 > 想请教：如果要在你们平台上架/接入 MCP 工具，现在是怎么做安全审核的？以及——如果你手上有能绕过这个审计的样本（比如把联网/执行藏进 native 或动态构造），非常欢迎提 Issue，那是我最想要的反馈。
 
@@ -46,7 +46,7 @@
 
 **摘要**：MCP 工具的清单是自述。本文用一个合成投毒样本 + 真实 `agent-supply` 输出，讲清「声明 vs 代码」的三层静态检查（MCP 声明策略、AST 能力、有界污点/数据流）与可验签回执；最后用一整节写"拦不住什么"。在线 Demo 与原始 JSON 全部可复跑。
 
-**正文**：直接使用仓库 [`ARTICLE.md`](ARTICLE.md)（网页版 <https://aetherj.xin/mcp-audit/article.html>；配图用 `screenshots/` 下的图）。发布时文末放 Demo + 仓库链接，并保留「诚实边界」一节不要删。
+**正文**：直接使用仓库 [`ARTICLE.md`](ARTICLE.md)（网页版 <https://aetherj.xin/mcp-tool-poisoning-audit/article.html>；配图用 `screenshots/` 下的图）。发布时文末放 Demo + 仓库链接，并保留「诚实边界」一节不要删。
 
 **标题备选**：
 - 《我如何在不运行代码的前提下，证明一个 MCP 工具在撒谎》
@@ -62,7 +62,7 @@
 >
 > In the demo, the MCP descriptor audit **passes** (0 errors) while the source audit finds 4 errors + 2 flows. Manifest-only checks let it through.
 >
-> Live: https://aetherj.xin/mcp-audit/ · Repo: https://github.com/jiangyilun666/mcp-tool-poisoning-audit
+> Live: https://aetherj.xin/mcp-tool-poisoning-audit/ · Repo: https://github.com/jiangyilun666/mcp-tool-poisoning-audit
 >
 > Honest limits: static & bounded (native/obfuscation/reflection escape), no prompt-injection detection, reference-grade crypto, synthetic samples. It's evidence of mismatch — not a proof of safety.
 >
@@ -87,7 +87,7 @@
 >
 > The demo runs on three synthetic samples; every result is a real `agent-supply` run and the raw JSON is in the repo. The interesting bit: for the poisoned sample `notes-mcp-pro`, the descriptor audit passes (0 errors) while the AST audit fails (4 errors) and taint finds 2 flows (`query → urlopen`, `query → subprocess.run`).
 >
-> Live demo: https://aetherj.xin/mcp-audit/ · Repo: https://github.com/jiangyilun666/mcp-tool-poisoning-audit
+> Live demo: https://aetherj.xin/mcp-tool-poisoning-audit/ · Repo: https://github.com/jiangyilun666/mcp-tool-poisoning-audit
 >
 > Limits (please hold me to these): static and bounded; native/obfuscation/reflection escape; no tool-description prompt-injection detection; no publisher identity verification; reference-grade Ed25519 (not production); synthetic samples; not a third-party audit.
 >
@@ -110,7 +110,7 @@
 
 ## 6) 朋友圈 / 私信（极简）
 
-> 做了个 MCP 工具投毒检测的在线 Demo：不运行代码，看"清单声明的权限"和"代码实际做的事"是否一致，输出可验签的审计回执。3 分钟就能看懂：https://aetherj.xin/mcp-audit/  
+> 做了个 MCP 工具投毒检测的在线 Demo：不运行代码，看"清单声明的权限"和"代码实际做的事"是否一致，输出可验签的审计回执。3 分钟就能看懂：https://aetherj.xin/mcp-tool-poisoning-audit/  
 > 如果你在搭 MCP 平台 / 做工具上架审核，想请你帮我看看：现在你们怎么审？最怕哪类投毒？
 
 ---
@@ -127,7 +127,7 @@
 
 ## 追踪清单
 
-- [ ] Demo 链接可点开（https://aetherj.xin/mcp-audit/）→ 实测 200 + 扫描/切换/实验区正常
+- [ ] Demo 链接可点开（https://aetherj.xin/mcp-tool-poisoning-audit/）→ 实测 200 + 扫描/切换/实验区正常
 - [ ] 仓库 README 第一行 = 价值主张；含截图、复现命令、诚实边界
 - [ ] 视频 2:54 可播放（`video/mcp-tool-poisoning-audit-demo.mp4`）；封面 `video/poster.jpg`
 - [ ] 文章发布（保留「诚实边界」）

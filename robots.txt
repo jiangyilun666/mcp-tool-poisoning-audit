@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aetherj.xin/mcp-audit/sitemap.xml
+Sitemap: https://aetherj.xin/mcp-tool-poisoning-audit/sitemap.xml

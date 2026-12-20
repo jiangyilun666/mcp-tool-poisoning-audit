@@ -6,6 +6,8 @@
 <title>它说只读，它其实在联网 — MCP 工具投毒审计技术长文</title>
 <meta name="description" content="不运行代码，如何审计一个 MCP 工具：声明 vs 代码、AST 能力检测、有界污点/数据流、可验签回执，以及我们拦不住什么。" />
 <meta name="theme-color" content="#050607" />
+<link rel="canonical" href="https://aetherj.xin/mcp-tool-poisoning-audit/article.html" />
+<meta property="og:url" content="https://aetherj.xin/mcp-tool-poisoning-audit/article.html" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050607'/%3E%3Cpath d='M32 12 52 22v20L32 52 12 42V22z' fill='none' stroke='%239fe6ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff8f86'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="style.css" />
 </head>
@@ -25,7 +27,7 @@
   <div class="art-back"><a href="index.html">← 回到在线审计台</a><span>·</span><a href="https://github.com/jiangyilun666/mcp-tool-poisoning-audit" target="_blank" rel="noopener">仓库源码</a></div>
   <article id="article" class="art">
 <h1 id="它说只读-它其实在联网-我如何在不运行代码的前提下-审计一个-MCP-工具">它说只读，它其实在联网：我如何在不运行代码的前提下，审计一个 MCP 工具</h1>
-<blockquote><p>在线 Demo：<a href="https://aetherj.xin/mcp-audit/" target="_blank" rel="noopener">https://aetherj.xin/mcp-audit/</a>　·　仓库：<a href="https://github.com/jiangyilun666/mcp-tool-poisoning-audit" target="_blank" rel="noopener">https://github.com/jiangyilun666/mcp-tool-poisoning-audit</a>　·　引擎：<a href="https://github.com/jiangyilun666/agent-supply" target="_blank" rel="noopener">https://github.com/jiangyilun666/agent-supply</a>（V1.0.0）</p>
+<blockquote><p>在线 Demo：<a href="https://aetherj.xin/mcp-tool-poisoning-audit/" target="_blank" rel="noopener">https://aetherj.xin/mcp-tool-poisoning-audit/</a>　·　仓库：<a href="https://github.com/jiangyilun666/mcp-tool-poisoning-audit" target="_blank" rel="noopener">https://github.com/jiangyilun666/mcp-tool-poisoning-audit</a>　·　引擎：<a href="https://github.com/jiangyilun666/agent-supply" target="_blank" rel="noopener">https://github.com/jiangyilun666/agent-supply</a>（V1.0.0）</p>
 <p>作者：Aether_J　·　2026-12-20</p></blockquote>
 <hr />
 <h2 id="0-三句话">0. 三句话</h2>
@@ -126,7 +128,7 @@ agent-supply verify-attestation results/notes-mcp-pro.attestation.json \
 <h2 id="4-给谁用-怎么接">4. 给谁用、怎么接</h2>
 <ul><li><b>MCP 市场 / 平台审核</b>：上架前跑一遍声明审计 + 源码审计，把 findings 和 attestation 一起存档；</li><li><b>企业内部工具准入</b>：CI 里 <code>agent-supply audit &lt;dir&gt;</code> 设为门禁（exit 1 阻断），把 <code>attestation</code> 作为可验签的准入记录；</li><li><b>工具作者自检</b>：提交前跑一次，看看自己的 manifest 与代码有没有不一致，顺便拿到 <code>sandbox_policy_hint</code>；</li><li><b>安全研究者</b>：想找漏报，直接改 <code>samples/</code> 里的代码，跑 <code>agent-supply</code>，看它漏了什么——欢迎把漏报样本提 Issue，那是最有价值的反馈。</li></ul>
 <p>仓库与在线 Demo：</p>
-<ul><li>3 分钟演示视频：<code>video/mcp-tool-poisoning-audit-demo.mp4</code>（2:54 · 1080p · 中文旁白 + 字幕；真实在线 Demo 录屏；说明见 <a href="video/README.md" target="_blank" rel="noopener">video/README.md</a>）</li><li>在线 Demo（部署在 aetherj.xin/mcp-audit，同步自本仓库）：<a href="https://aetherj.xin/mcp-audit/" target="_blank" rel="noopener">https://aetherj.xin/mcp-audit/</a></li><li>Demo 仓库（样本 / 原始 JSON / 复现脚本）：<a href="https://github.com/jiangyilun666/mcp-tool-poisoning-audit" target="_blank" rel="noopener">https://github.com/jiangyilun666/mcp-tool-poisoning-audit</a></li><li>引擎：<a href="https://github.com/jiangyilun666/agent-supply" target="_blank" rel="noopener">https://github.com/jiangyilun666/agent-supply</a>（V1.0.0，544 tests / 97.77% coverage，零运行时依赖；测试数字来自仓库当前运行结果）</li><li>相邻能力：运行时约束 <code>agent-sandbox</code>、九层闸门 <code>omni-guard</code>、可验证回执 <code>omni-receipt</code>、证据链 <code>omni-evidence-demo</code>（均在 <code>github.com/jiangyilun666</code>）</li></ul>
+<ul><li>3 分钟演示视频：<code>video/mcp-tool-poisoning-audit-demo.mp4</code>（2:54 · 1080p · 中文旁白 + 字幕；真实在线 Demo 录屏；说明见 <a href="video/README.md" target="_blank" rel="noopener">video/README.md</a>）</li><li>在线 Demo（本仓库 GitHub Pages 自动发布）：<a href="https://aetherj.xin/mcp-tool-poisoning-audit/" target="_blank" rel="noopener">https://aetherj.xin/mcp-tool-poisoning-audit/</a></li><li>Demo 仓库（样本 / 原始 JSON / 复现脚本）：<a href="https://github.com/jiangyilun666/mcp-tool-poisoning-audit" target="_blank" rel="noopener">https://github.com/jiangyilun666/mcp-tool-poisoning-audit</a></li><li>引擎：<a href="https://github.com/jiangyilun666/agent-supply" target="_blank" rel="noopener">https://github.com/jiangyilun666/agent-supply</a>（V1.0.0，544 tests / 97.77% coverage，零运行时依赖；测试数字来自仓库当前运行结果）</li><li>相邻能力：运行时约束 <code>agent-sandbox</code>、九层闸门 <code>omni-guard</code>、可验证回执 <code>omni-receipt</code>、证据链 <code>omni-evidence-demo</code>（均在 <code>github.com/jiangyilun666</code>）</li></ul>
 <p>如果你在搭 MCP 平台、工具市场或企业内部 Agent 准入，欢迎拿真实工具来试这个审计；我最想要的反馈不是 star，而是<b>"它没拦住这个样本"</b>。</p>
 <hr />
 <p>*Aether_J · 抖音号 78360838791 · GitHub <a href="https://github.com/jiangyilun666" target="_blank" rel="noopener">github.com/jiangyilun666</a>*</p>

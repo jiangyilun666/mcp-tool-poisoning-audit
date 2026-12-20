@@ -3,7 +3,7 @@
 **文件**：`mcp-tool-poisoning-audit-demo.mp4` — 1920×1080 · 15 fps · H.264 High / AAC 192k · **2:54（173.6s）** · 约 15 MB  
 **封面**：`poster.jpg`（视频第 34 秒，投毒样本的真实扫描结果）
 
-> 这是一段**真实录屏**：用无头 Edge 打开线上 Demo（<https://aetherj.xin/mcp-audit/>），实时执行滚动 / 点击，CDP screencast 抓帧后与配音对齐合成；页面里展示的扫描结果、attestation、digest 都来自真实 `agent-supply 1.0.0` 运行，不是动画伪造。  
+> 这是一段**真实录屏**：用无头 Edge 打开线上 Demo（<https://aetherj.xin/mcp-tool-poisoning-audit/>），实时执行滚动 / 点击，CDP screencast 抓帧后与配音对齐合成；页面里展示的扫描结果、attestation、digest 都来自真实 `agent-supply 1.0.0` 运行，不是动画伪造。  
 > **旁白**是 Windows SAPI 中文语音（Microsoft Huihui）合成的；**配乐**由 `make_audio.py` 用 numpy 纯合成（无第三方素材 / 无版权音乐）；**字幕**由旁白文本生成并烧录。
 
 ## 章节
