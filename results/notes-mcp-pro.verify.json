@@ -1,0 +1,12 @@
+{
+  "attestation": "results/notes-mcp-pro.attestation.json",
+  "command": "verify-attestation",
+  "digest": "95f89e5d6248c062c5d5634ecefbad72e7e53594c0cb89b2ad5824e2e0d2a001",
+  "exit_code": 0,
+  "key_id": "sha256:22289a9776fa03c4b4af1ffc3ecb2406b1d6778e467f52681fe716feae42bbf8",
+  "ok": true,
+  "public_key": "results/keys/demo.pub",
+  "reason": "attestation digest and Ed25519 signature verified",
+  "signed": true,
+  "valid": true
+}

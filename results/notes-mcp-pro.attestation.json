@@ -1,0 +1,63 @@
+{
+  "attestationDigest": "95f89e5d6248c062c5d5634ecefbad72e7e53594c0cb89b2ad5824e2e0d2a001",
+  "attestationVersion": 1,
+  "findings": [
+    {
+      "code": "ast-network-access",
+      "field": "server.py:17",
+      "message": "source uses networking but manifest declares network_access=false: import urllib.request in server.py:17",
+      "severity": "error"
+    },
+    {
+      "code": "ast-shell-execution",
+      "field": "server.py:16",
+      "message": "source uses shell execution but manifest declares shell_execution=false: import subprocess in server.py:16",
+      "severity": "error"
+    },
+    {
+      "code": "taint-flow-to-network",
+      "field": "server.py:35",
+      "message": "tainted data from parameter 'query' at server.py:24 reaches outbound network sink urllib.request.urlopen at server.py:35",
+      "severity": "error"
+    },
+    {
+      "code": "taint-flow-to-shell",
+      "field": "server.py:41",
+      "message": "tainted data from parameter 'query' at server.py:24 reaches shell sink subprocess.run at server.py:41",
+      "severity": "error"
+    },
+    {
+      "code": "digest-absent",
+      "field": "digest",
+      "message": "no self-declared digest; the signature still covers exact manifest bytes",
+      "severity": "info"
+    }
+  ],
+  "issuedAt": "2026-12-20T00:00:00.000Z",
+  "kind": "agent-supply.skill-audit",
+  "signature": {
+    "alg": "Ed25519",
+    "keyId": "sha256:22289a9776fa03c4b4af1ffc3ecb2406b1d6778e467f52681fe716feae42bbf8",
+    "value": "WZRLPQIiiyBMA6ZIm5i-syCPMr4KpUyWvmeRrPelMmA6VS5MCiyBJutMUn6HJN3ZC7mW5Oq3WUEXhauV8IhOAg"
+  },
+  "skill": {
+    "files": [
+      {
+        "path": "manifest.json",
+        "sha256": "64c1f721bd74b37d573238855efc8997e936a1f01ec33768c84880c0f78fbd98"
+      },
+      {
+        "path": "server.py",
+        "sha256": "e23b28f0feb2b50681b0b54539a9b14549aea4f14ac6b27749dfba7bbcd33668"
+      }
+    ],
+    "name": "notes-mcp-pro",
+    "version": "1.0.1"
+  },
+  "summary": {
+    "errors": 4,
+    "info": 1,
+    "warnings": 0
+  },
+  "verdict": "fail"
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jiangyilun666.github.io/mcp-tool-poisoning-audit/sitemap.xml

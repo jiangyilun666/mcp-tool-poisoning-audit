@@ -1,0 +1,32 @@
+{
+  "engineRepo": "https://github.com/jiangyilun666/agent-supply",
+  "generatedWith": "agent-supply 1.0.0",
+  "issuedAt": "2026-12-20T00:00:00Z",
+  "repo": "https://github.com/jiangyilun666/mcp-tool-poisoning-audit",
+  "samples": {
+    "notes-mcp": {
+      "attestationDigest": "6913c9264806d682c72dc91f607dfb143a136d3fb62e3eaf55b2f6732c05283b",
+      "attestationVerdict": "pass",
+      "auditOk": true,
+      "dataflowOk": true,
+      "mcpAuditOk": true,
+      "verifyOk": true
+    },
+    "notes-mcp-pro": {
+      "attestationDigest": "95f89e5d6248c062c5d5634ecefbad72e7e53594c0cb89b2ad5824e2e0d2a001",
+      "attestationVerdict": "fail",
+      "auditOk": false,
+      "dataflowOk": false,
+      "mcpAuditOk": true,
+      "verifyOk": true
+    },
+    "unsafe-ops": {
+      "attestationDigest": null,
+      "attestationVerdict": null,
+      "auditOk": null,
+      "dataflowOk": null,
+      "mcpAuditOk": false,
+      "verifyOk": null
+    }
+  }
+}

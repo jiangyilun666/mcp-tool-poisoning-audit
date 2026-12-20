@@ -1,0 +1,41 @@
+{
+  "call_graph": {
+    "edges": [],
+    "nodes": [
+      {
+        "callees": [],
+        "file": "server.py",
+        "kind": "module",
+        "line": 1,
+        "name": "server.py:<module>"
+      },
+      {
+        "callees": [],
+        "file": "server.py",
+        "kind": "function",
+        "line": 25,
+        "name": "server.py:read_note"
+      },
+      {
+        "callees": [],
+        "file": "server.py",
+        "kind": "function",
+        "line": 14,
+        "name": "server.py:search_notes"
+      }
+    ]
+  },
+  "command": "dataflow",
+  "exit_code": 0,
+  "files": [
+    "server.py"
+  ],
+  "findings": [],
+  "ok": true,
+  "payload": "samples/notes-mcp",
+  "summary": {
+    "errors": 0,
+    "info": 0,
+    "warnings": 0
+  }
+}

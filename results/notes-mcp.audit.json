@@ -1,0 +1,41 @@
+{
+  "command": "audit",
+  "exit_code": 0,
+  "findings": [
+    {
+      "code": "digest-absent",
+      "field": "digest",
+      "message": "no self-declared digest; the signature still covers exact manifest bytes",
+      "severity": "info"
+    }
+  ],
+  "ok": true,
+  "payload": "samples/notes-mcp",
+  "sandbox_policy_hint": {
+    "denied_capabilities": [],
+    "filesystem": {
+      "read_only": [
+        "notes/*.md"
+      ],
+      "write": []
+    },
+    "network": {
+      "enabled": false
+    },
+    "shell": {
+      "enabled": false
+    },
+    "source": "manifest+ast",
+    "version": 1
+  },
+  "subject": {
+    "name": "notes-mcp",
+    "type": "manifest",
+    "version": "1.0.0"
+  },
+  "summary": {
+    "errors": 0,
+    "info": 1,
+    "warnings": 0
+  }
+}
