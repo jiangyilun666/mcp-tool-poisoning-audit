@@ -10,3 +10,12 @@ screenshots/_*
 __pycache__/
 *.pyc
 .DS_Store
+
+# video intermediates (regenerate with make_tts.ps1 / make_audio.py / capture.mjs)
+video/raw/
+video/sel/
+video/tts/
+video/stills/
+video/audio.wav
+video/rec.json
+video/_*

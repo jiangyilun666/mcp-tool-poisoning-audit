@@ -2,7 +2,7 @@
 
 > **I help agent platforms and security teams get verifiable audit evidence that an MCP tool does what its manifest claims — before they run it.**
 
-**在线 Demo**：<https://aetherj.xin/mcp-audit/>　·　**技术长文**：[ARTICLE.md](ARTICLE.md)（[网页版](https://aetherj.xin/mcp-audit/article.html)）　·　**检测引擎**：[agent-supply](https://github.com/jiangyilun666/agent-supply)（V1.0.0，零运行时依赖）
+**在线 Demo**：<https://aetherj.xin/mcp-audit/>　·　**3 分钟视频**：[video/mcp-tool-poisoning-audit-demo.mp4](video/mcp-tool-poisoning-audit-demo.mp4)　·　**技术长文**：[ARTICLE.md](ARTICLE.md)（[网页版](https://aetherj.xin/mcp-audit/article.html)）　·　**检测引擎**：[agent-supply](https://github.com/jiangyilun666/agent-supply)（V1.0.0，零运行时依赖）　·　**发布文案**：[LAUNCH.md](LAUNCH.md)
 
 [![demo](https://img.shields.io/badge/demo-live-9fe6ff?style=flat-square)](https://aetherj.xin/mcp-audit/)
 [![engine](https://img.shields.io/badge/engine-agent--supply%201.0.0-8bffe0?style=flat-square)](https://github.com/jiangyilun666/agent-supply)
@@ -30,6 +30,12 @@
   - 技术长文（`article.html`）：「痛点 → 怎么做 → 拦不住什么」。
 
 > 本仓库**不是**检测引擎，也**不是**一个新的 agent-supply。引擎在 [agent-supply](https://github.com/jiangyilun666/agent-supply)；这里只做"把真实结果讲清楚 + 让人 5 分钟点开体验"的门面与可复现样本。检测引擎的能力与边界以 agent-supply 为准。
+
+## 3 分钟演示视频
+
+[![视频封面：notes-mcp-pro 的真实扫描结果](video/poster.jpg)](video/mcp-tool-poisoning-audit-demo.mp4)
+
+`video/mcp-tool-poisoning-audit-demo.mp4` — **2:54** · 1920×1080 · 中文旁白（TTS）+ 烧录字幕 + 原创合成配乐；**真实在线 Demo 的录屏**（无头 Edge 实时滚动/点击 + CDP 抓帧，与配音对齐），不是动画伪造。章节与复现方法见 [video/README.md](video/README.md)，字幕在 `video/captions.srt`。
 
 ## 它到底能证明什么
 

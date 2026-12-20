@@ -211,6 +211,7 @@ agent-supply verify-attestation results/notes-mcp-pro.attestation.json \
 
 仓库与在线 Demo：
 
+- 3 分钟演示视频：`video/mcp-tool-poisoning-audit-demo.mp4`（2:54 · 1080p · 中文旁白 + 字幕；真实在线 Demo 录屏；说明见 [video/README.md](video/README.md)）
 - 在线 Demo（部署在 aetherj.xin/mcp-audit，同步自本仓库）：<https://aetherj.xin/mcp-audit/>
 - Demo 仓库（样本 / 原始 JSON / 复现脚本）：<https://github.com/jiangyilun666/mcp-tool-poisoning-audit>
 - 引擎：<https://github.com/jiangyilun666/agent-supply>（V1.0.0，544 tests / 97.77% coverage，零运行时依赖；测试数字来自仓库当前运行结果）
