@@ -1,6 +1,6 @@
 # 它说只读，它其实在联网：我如何在不运行代码的前提下，审计一个 MCP 工具
 
-> 在线 Demo：<https://jiangyilun666.github.io/mcp-tool-poisoning-audit/>　·　仓库：<https://github.com/jiangyilun666/mcp-tool-poisoning-audit>　·　引擎：<https://github.com/jiangyilun666/agent-supply>（V1.0.0）
+> 在线 Demo：<https://aetherj.xin/mcp-audit/>　·　仓库：<https://github.com/jiangyilun666/mcp-tool-poisoning-audit>　·　引擎：<https://github.com/jiangyilun666/agent-supply>（V1.0.0）
 >
 > 作者：Aether_J　·　2026-12-20
 
@@ -211,7 +211,7 @@ agent-supply verify-attestation results/notes-mcp-pro.attestation.json \
 
 仓库与在线 Demo：
 
-- 在线 Demo（本仓库 GitHub Pages）：<https://jiangyilun666.github.io/mcp-tool-poisoning-audit/>
+- 在线 Demo（部署在 aetherj.xin/mcp-audit，同步自本仓库）：<https://aetherj.xin/mcp-audit/>
 - Demo 仓库（样本 / 原始 JSON / 复现脚本）：<https://github.com/jiangyilun666/mcp-tool-poisoning-audit>
 - 引擎：<https://github.com/jiangyilun666/agent-supply>（V1.0.0，544 tests / 97.77% coverage，零运行时依赖；测试数字来自仓库当前运行结果）
 - 相邻能力：运行时约束 `agent-sandbox`、九层闸门 `omni-guard`、可验证回执 `omni-receipt`、证据链 `omni-evidence-demo`（均在 `github.com/jiangyilun666`）

@@ -2,16 +2,18 @@
 
 > **I help agent platforms and security teams get verifiable audit evidence that an MCP tool does what its manifest claims — before they run it.**
 
-**在线 Demo**：<https://jiangyilun666.github.io/mcp-tool-poisoning-audit/>　·　**技术长文**：[ARTICLE.md](ARTICLE.md)（[网页版](https://jiangyilun666.github.io/mcp-tool-poisoning-audit/article.html)）　·　**检测引擎**：[agent-supply](https://github.com/jiangyilun666/agent-supply)（V1.0.0，零运行时依赖）
+**在线 Demo**：<https://aetherj.xin/mcp-audit/>　·　**技术长文**：[ARTICLE.md](ARTICLE.md)（[网页版](https://aetherj.xin/mcp-audit/article.html)）　·　**检测引擎**：[agent-supply](https://github.com/jiangyilun666/agent-supply)（V1.0.0，零运行时依赖）
 
-[![demo](https://img.shields.io/badge/demo-live-9fe6ff?style=flat-square)](https://jiangyilun666.github.io/mcp-tool-poisoning-audit/)
+[![demo](https://img.shields.io/badge/demo-live-9fe6ff?style=flat-square)](https://aetherj.xin/mcp-audit/)
 [![engine](https://img.shields.io/badge/engine-agent--supply%201.0.0-8bffe0?style=flat-square)](https://github.com/jiangyilun666/agent-supply)
 [![license](https://img.shields.io/badge/license-MIT-ffd9a3?style=flat-square)](LICENSE)
-[![pages](https://img.shields.io/badge/GitHub%20Pages-online-9fe6ff?style=flat-square)](https://jiangyilun666.github.io/mcp-tool-poisoning-audit/)
+[![live](https://img.shields.io/badge/live-aetherj.xin%2Fmcp--audit-9fe6ff?style=flat-square)](https://aetherj.xin/mcp-audit/)
 
 ![在线审计台：notes-mcp-pro 的真实扫描结果](screenshots/d-scanner.png)
 
 ---
+
+> 在线 Demo 当前部署在 **aetherj.xin** 站点的 `/mcp-audit/` 子路径（由本仓库的 `index.html` / `style.css` / `app.js` / `data.js` / `article.html` 同步）；GitHub Pages 可在本仓库 Settings → Pages 开启后作为镜像（可选）。
 
 ## 这是什么
 
