@@ -19,3 +19,7 @@ video/stills/
 video/audio.wav
 video/rec.json
 video/_*
+
+# security scan output / toolchain
+security/out/
+security/.tools/
