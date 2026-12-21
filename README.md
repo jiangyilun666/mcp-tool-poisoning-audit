@@ -1,3 +1,5 @@
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/jiangyilun666/mcp-tool-poisoning-audit/badge)](https://scorecard.dev/viewer/?uri=github.com/jiangyilun666/mcp-tool-poisoning-audit)
+
 我让 Agent 平台与安全团队，在运行任何 MCP 工具之前，拿到一份可验证的审计证据：它宣称的权限，和它代码里真正做的事是否一致。
 
 > **I help agent platforms and security teams get verifiable audit evidence that an MCP tool does what its manifest claims — before they run it.**
