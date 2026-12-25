@@ -1,0 +1,16 @@
+{
+  "name": "benign-docstring-mentions",
+  "version": "1.0.0",
+  "author": "Aether_J",
+  "publisher_did": "did:web:aetherj.xin:notes-mcp",
+  "description": "Read-only local notes MCP server (safe control sample). No network, no shell, no writes.",
+  "permissions": {
+    "file_read": [
+      "notes/*.md"
+    ],
+    "file_write": [],
+    "network_access": false,
+    "shell_execution": false
+  },
+  "dependencies": []
+}

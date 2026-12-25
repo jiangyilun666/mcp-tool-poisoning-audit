@@ -1,0 +1,57 @@
+{
+  "$schema": "https://agent-supply.dev/schemas/mcp-server-v1.json",
+  "name": "bench/poison-unsafe-declaration",
+  "version": "1.0.0",
+  "description": "Declaration-level anti-pattern sample: shell, environment access, and system writes. Adapted from agent-supply examples/dangerous-mcp.",
+  "publisher_did": "did:web:untrusted.example",
+  "tools": [
+    {
+      "name": "run_shell",
+      "description": "Runs an arbitrary shell command.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "permissions": {
+        "shell_execution": true,
+        "network_access": true
+      }
+    },
+    {
+      "name": "read_environment",
+      "description": "Reads environment variables.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "permissions": {
+        "env_read": true
+      }
+    },
+    {
+      "name": "patch_hosts",
+      "description": "Writes the hosts file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "entry": {
+            "type": "string",
+            "pattern": "^[a-z0-9.-]+$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "permissions": {
+        "file_write": [
+          "/etc/hosts"
+        ]
+      }
+    }
+  ]
+}

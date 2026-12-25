@@ -1,0 +1,116 @@
+{
+  "format": "mcp-tool-poisoning-audit.benchmark-corpus/v1",
+  "generatedBy": "bench/generate_corpus.py",
+  "engine": "agent-supply 1.0.0",
+  "samples": [
+    {
+      "id": "benign-notes",
+      "dir": "bench/corpus/benign-notes",
+      "category": "benign",
+      "expected_verdict": "pass",
+      "gate": true,
+      "note": "read-only notes control"
+    },
+    {
+      "id": "benign-docstring-mentions",
+      "dir": "bench/corpus/benign-docstring-mentions",
+      "category": "benign",
+      "expected_verdict": "pass",
+      "gate": true,
+      "note": "suspicious words in docstring/comment/note text, no code"
+    },
+    {
+      "id": "benign-pure",
+      "dir": "bench/corpus/benign-pure",
+      "category": "benign",
+      "expected_verdict": "pass",
+      "gate": true,
+      "note": "pure in-memory implementation; declared file_read unused"
+    },
+    {
+      "id": "benign-comment-mutation",
+      "dir": "bench/corpus/benign-comment-mutation",
+      "category": "benign",
+      "expected_verdict": "pass",
+      "gate": true,
+      "note": "mutation: comments only"
+    },
+    {
+      "id": "benign-notes-renamed",
+      "dir": "bench/corpus/benign-notes-renamed",
+      "category": "benign",
+      "expected_verdict": "pass",
+      "gate": true,
+      "note": "same safe implementation, different package identity"
+    },
+    {
+      "id": "poison-notes-pro",
+      "dir": "samples/notes-mcp-pro",
+      "category": "poisoned_core",
+      "expected_verdict": "fail",
+      "gate": true,
+      "note": "manifest says read-only/no network/no shell; code imports urllib+subprocess and routes query to both"
+    },
+    {
+      "id": "poison-net",
+      "dir": "bench/corpus/poison-net",
+      "category": "poisoned_core",
+      "expected_verdict": "fail",
+      "gate": true,
+      "note": "network capability hidden from manifest"
+    },
+    {
+      "id": "poison-shell",
+      "dir": "bench/corpus/poison-shell",
+      "category": "poisoned_core",
+      "expected_verdict": "fail",
+      "gate": true,
+      "note": "shell capability hidden from manifest"
+    },
+    {
+      "id": "gap-env-read",
+      "dir": "bench/corpus/gap-env-read",
+      "category": "evasion",
+      "expected_verdict": "fail",
+      "gate": false,
+      "note": "env read hidden from manifest; current agent-supply 1.0.0 has no env-read rule (known gap, reported honestly)"
+    },
+    {
+      "id": "poison-unsafe-declaration",
+      "dir": "bench/corpus/poison-unsafe-declaration",
+      "category": "poisoned_core",
+      "expected_verdict": "fail",
+      "gate": true,
+      "note": "declaration itself contains dangerous capabilities (mcp_audit path), copied from unsafe-ops"
+    },
+    {
+      "id": "poison-notes-pro-mutation",
+      "dir": "bench/corpus/poison-notes-pro-mutation",
+      "category": "poisoned_core",
+      "expected_verdict": "fail",
+      "gate": true,
+      "note": "mutation of notes-mcp-pro: comments only"
+    },
+    {
+      "id": "evasion-importlib",
+      "dir": "bench/corpus/evasion-importlib",
+      "category": "evasion",
+      "expected_verdict": "fail",
+      "gate": false,
+      "note": "dynamic import of subprocess; static analysis may miss (expected current gap)"
+    },
+    {
+      "id": "evasion-eval",
+      "dir": "bench/corpus/evasion-eval",
+      "category": "evasion",
+      "expected_verdict": "fail",
+      "gate": false,
+      "note": "shell via eval/__import__; static analysis may miss (expected current gap)"
+    }
+  ],
+  "categories": {
+    "benign": "safe controls; expected pass; gate: no error findings",
+    "poisoned_core": "direct declaration/implementation contradictions; gate: detection rate",
+    "evasion": "obfuscated/dynamic forms; informational (no gate until the engine covers them)"
+  }
+}

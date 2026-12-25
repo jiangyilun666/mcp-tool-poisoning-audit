@@ -52,6 +52,8 @@ AGENT_SUPPLY_SRC=../agent-supply/src python tools/verify_evidence.py \
 AGENT_SUPPLY_SRC=../agent-supply/src python -m unittest discover -s tests -v
 ```
 
+**公开 benchmark**：[`bench/`](bench/) — 13 个确定性样本（5 benign / 5 poisoned_core / 3 evasion）与阈值；实测 `agent-supply 1.0.0`：benign FP **0.00**、poisoned_core recall **1.00**、overall accuracy **0.92**、evasion **0.67**（env-read 是已知 gap，已写明，不藏）。阈值：benign FP = 0、core recall ≥ 0.9、accuracy ≥ 0.8；evasion 不计入门禁，逐样本结果见 [`bench/RESULTS.md`](bench/RESULTS.md)。这是**回归门禁**，不是“业界最强”的自证；语料是合成的、静态分析、目标不执行。
+
 已提交的真实输出在 [`evidence/`](evidence/)：`notes-mcp` = pass（0 隔离）；`notes-mcp-pro` = fail（4 errors，隔离 `search_notes`、`read_note`，签名 attestation 验证通过）；`unsafe-ops` = fail（声明层危险能力，3 工具隔离，无签名 attestation → `confidence: needs_review`）。每个目录含 `dossier.md`（人读报告）与 `complaint.md`（可提交的复核/投诉草稿：对象、快照、事实、请求动作、复现命令、回应与限制）。
 
 **高价值投诉审计的判据**（SPEC §6）：不可变快照 + 每个 claim 哈希绑定 artifact + 独立验签 + 明确 not-claimed + 可离线复现 + 人工复核与更正/撤回记录；投诉稿不得使用未经证明的恶意定性。
@@ -107,6 +109,7 @@ index.html / style.css / app.js   在线审计台 + 启发式实验区（零依�
 article.html                     技术长文网页版（由 tools/build_article.py 从 ARTICLE.md 生成）
 ARTICLE.md                       技术长文（痛点 → 怎么做 → 拦不住什么）
 data.js                          由 tools/scan.py 生成：真实结果 + 样本源码（window.MCP_DEMO）
+bench/                           公开 benchmark：corpus + thresholds + benchmark.py + RESULTS.md
 SPEC.md                          MCP 工具投毒审计协议 v1（规范）
 tools/reference_audit.py         参考审计实现（协议 v1，真实调用 agent-supply）
 tools/verify_evidence.py         独立证据验证器（结构/摘要/隔离/签名）

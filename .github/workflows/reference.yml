@@ -35,6 +35,12 @@ jobs:
             python3 tools/verify_evidence.py --evidence evidence/$s/evidence.json --snapshot samples/$s --public-key results/keys/demo.pub --json
           done
           python3 tools/verify_evidence.py --evidence evidence/unsafe-ops/evidence.json --snapshot samples/unsafe-ops --json
+      - name: Public benchmark corpus (threshold gate)
+        env:
+          AGENT_SUPPLY_SRC: .engine/agent-supply/src
+          PYTHONPATH: .engine/agent-supply/src
+        run: |
+          python3 bench/benchmark.py
       - name: Regenerate reference evidence deterministically (compare verdict/quarantine)
         env:
           AGENT_SUPPLY_SRC: .engine/agent-supply/src
