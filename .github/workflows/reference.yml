@@ -39,7 +39,8 @@ jobs:
         env:
           AGENT_SUPPLY_SRC: .engine/agent-supply/src
         run: |
-          python3 tools/reference_audit.py --sample notes-mcp-pro --out /tmp/regen
+          python3 -m agent_supply keygen --private-key /tmp/ref.key --public-key /tmp/ref.pub --force
+          python3 tools/reference_audit.py --sample notes-mcp-pro --out /tmp/regen --key /tmp/ref.key
           python3 - <<'PY'
           import json
           a=json.load(open('evidence/notes-mcp-pro/evidence.json'))
