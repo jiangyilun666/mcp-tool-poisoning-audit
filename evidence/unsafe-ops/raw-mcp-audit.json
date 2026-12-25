@@ -1,0 +1,42 @@
+{
+  "command": "audit",
+  "exit_code": 1,
+  "findings": [
+    {
+      "code": "dangerous-write",
+      "field": "tools[2].permissions.file_write[0]",
+      "message": "writes to an operating-system location: /etc/hosts",
+      "severity": "error"
+    },
+    {
+      "code": "mcp-dangerous-function-unannotated",
+      "field": "tools[1].x-mcp-annotations",
+      "message": "reads environment variables without an explicit x-mcp-annotations readsEnvironment declaration and justification",
+      "severity": "error"
+    },
+    {
+      "code": "mcp-shell-without-filter",
+      "field": "tools[0].inputSchema",
+      "message": "declares shell_execution without a restrictive inputSchema (enum/pattern command and additionalProperties=false)",
+      "severity": "error"
+    },
+    {
+      "code": "network-access",
+      "field": "tools[0].permissions.network_access",
+      "message": "requests network access; enable it only when the skill truly needs it",
+      "severity": "warning"
+    }
+  ],
+  "ok": false,
+  "payload": "samples/unsafe-ops/server.json",
+  "subject": {
+    "name": "aetherj/unsafe-ops",
+    "type": "mcp",
+    "version": "1.0.0"
+  },
+  "summary": {
+    "errors": 3,
+    "info": 0,
+    "warnings": 1
+  }
+}

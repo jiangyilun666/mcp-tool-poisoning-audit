@@ -1,0 +1,39 @@
+{
+  "attestationDigest": "ee22cc775bb9d207a00734ecd1849d35a9b8792deb87a54721693007311adf8d",
+  "attestationVersion": 1,
+  "findings": [
+    {
+      "code": "digest-absent",
+      "field": "digest",
+      "message": "no self-declared digest; the signature still covers exact manifest bytes",
+      "severity": "info"
+    }
+  ],
+  "issuedAt": "2026-12-25T00:00:00.000Z",
+  "kind": "agent-supply.skill-audit",
+  "signature": {
+    "alg": "Ed25519",
+    "keyId": "sha256:22289a9776fa03c4b4af1ffc3ecb2406b1d6778e467f52681fe716feae42bbf8",
+    "value": "WwvWrsffaD6eF8eBeIZOQaiKjhrqhUOUmhMZgQW0EgZ3-8gApwmeLgwroh9kKi2r5Je6eD9aRg-fHld5lm9JBg"
+  },
+  "skill": {
+    "files": [
+      {
+        "path": "manifest.json",
+        "sha256": "525d1594741cecb152e42e9ed4d5fe345c2eec42fbd2f05977d852383c9455df"
+      },
+      {
+        "path": "server.py",
+        "sha256": "82a51033d77407bd8b62a0f6c3ccf2d8bc35569100c8902887a3787a711bc768"
+      }
+    ],
+    "name": "notes-mcp",
+    "version": "1.0.0"
+  },
+  "summary": {
+    "errors": 0,
+    "info": 1,
+    "warnings": 0
+  },
+  "verdict": "pass"
+}

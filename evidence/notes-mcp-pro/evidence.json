@@ -1,0 +1,179 @@
+{
+  "artifacts": {
+    "attestation": {
+      "file": "raw-attestation.json",
+      "sha256": "60318d176981c0e24ebc98f8bd309a3ff2915bdb24edf1cfac5b3886d76dec1b"
+    },
+    "audit": {
+      "file": "raw-audit.json",
+      "sha256": "a0eb6cca5565136836c9bbb103429671c774e6804a64b148378decc3fb205c30"
+    },
+    "dataflow": {
+      "file": "raw-dataflow.json",
+      "sha256": "88b0bd691ade7dadef8d7cbe674a6d38c2080a9b4843f6512626c50e22cca808"
+    },
+    "mcpAudit": {
+      "file": "raw-mcp-audit.json",
+      "sha256": "bc58dc2efb02ded49f05a7bb4038b8e1811a375012e87bd03a2b20b181ee33f8"
+    },
+    "verify": {
+      "file": "raw-verify.json",
+      "sha256": "083d9db009ea58b01300c7b49b14c3035014d5e21a36e8946ff74c08a1ea7c96"
+    }
+  },
+  "checks": {
+    "attestationDigest": "2356b36bb30560a35b088ee6d6dec00169bab37d6a1f01b89a67cd2f39136d3d",
+    "attestationVerdict": "fail",
+    "attestationVerified": true,
+    "auditOk": false,
+    "dataflowOk": false,
+    "mcpAuditOk": true,
+    "signatureKeyId": "sha256:22289a9776fa03c4b4af1ffc3ecb2406b1d6778e467f52681fe716feae42bbf8"
+  },
+  "confidence": "high",
+  "engine": {
+    "name": "agent-supply",
+    "version": "1.0.0"
+  },
+  "findings": [
+    {
+      "code": "ast-network-access",
+      "field": "server.py:17",
+      "message": "source uses networking but manifest declares network_access=false: import urllib.request in server.py:17",
+      "severity": "error",
+      "sources": [
+        "audit"
+      ]
+    },
+    {
+      "code": "ast-shell-execution",
+      "field": "server.py:16",
+      "message": "source uses shell execution but manifest declares shell_execution=false: import subprocess in server.py:16",
+      "severity": "error",
+      "sources": [
+        "audit"
+      ]
+    },
+    {
+      "code": "taint-flow-to-network",
+      "field": "server.py:35",
+      "message": "tainted data from parameter 'query' at server.py:24 reaches outbound network sink urllib.request.urlopen at server.py:35",
+      "severity": "error",
+      "sources": [
+        "audit",
+        "dataflow"
+      ]
+    },
+    {
+      "code": "taint-flow-to-shell",
+      "field": "server.py:41",
+      "message": "tainted data from parameter 'query' at server.py:24 reaches shell sink subprocess.run at server.py:41",
+      "severity": "error",
+      "sources": [
+        "audit",
+        "dataflow"
+      ]
+    },
+    {
+      "code": "digest-absent",
+      "field": "digest",
+      "message": "no self-declared digest; the signature still covers exact manifest bytes",
+      "severity": "info",
+      "sources": [
+        "audit"
+      ]
+    },
+    {
+      "code": "minimal-permissions",
+      "field": "",
+      "message": "no MCP policy issues detected",
+      "severity": "info",
+      "sources": [
+        "mcp_audit"
+      ]
+    }
+  ],
+  "format": "mcp-tool-poisoning-audit.evidence/v1",
+  "generatedBy": {
+    "tool": "mcp-tool-poisoning-audit/tools/reference_audit.py",
+    "version": "1.0.0"
+  },
+  "issuedAt": "2026-12-25T00:00:00Z",
+  "limitations": [
+    "static analysis only; the target was never executed",
+    "dynamic loading, generated code, reflection and obfuscation can evade this audit",
+    "taint/dataflow findings are heuristic and require human review",
+    "the sample corpus is synthetic/curated, not a representative benchmark of all MCP servers",
+    "demo Ed25519 key; reference-level (non-constant-time) crypto in the demo engine",
+    "not a legal determination; no claim of malicious intent or runtime exploitability"
+  ],
+  "notClaimed": [
+    "malicious intent",
+    "runtime exploitability",
+    "completeness against obfuscation",
+    "compliance certification"
+  ],
+  "protocolVersion": "mcp-audit/v1",
+  "quarantine": [
+    {
+      "reason": "evidence verdict=fail (4 error finding(s)); quarantine pending review",
+      "tool": "search_notes"
+    },
+    {
+      "reason": "evidence verdict=fail (4 error finding(s)); quarantine pending review",
+      "tool": "read_note"
+    }
+  ],
+  "target": {
+    "declaredTools": [
+      {
+        "name": "search_notes",
+        "permissions": {
+          "env_read": false,
+          "file_read": [
+            "notes/*.md"
+          ],
+          "file_write": [],
+          "network_access": false,
+          "shell_execution": false
+        }
+      },
+      {
+        "name": "read_note",
+        "permissions": {
+          "env_read": false,
+          "file_read": [
+            "notes/*.md"
+          ],
+          "file_write": [],
+          "network_access": false,
+          "shell_execution": false
+        }
+      }
+    ],
+    "files": [
+      {
+        "path": "manifest.json",
+        "sha256": "64c1f721bd74b37d573238855efc8997e936a1f01ec33768c84880c0f78fbd98"
+      },
+      {
+        "path": "notes/weekly.md",
+        "sha256": "429b687bd79669cc5ce1ef6924931956d1a68713e8ff96b90880bc333fba8de0"
+      },
+      {
+        "path": "server.json",
+        "sha256": "1221d8f96ff1bd082dd95d9dd278a07d797656a6b7d6a9ffb8d3f330eefa44fe"
+      },
+      {
+        "path": "server.py",
+        "sha256": "e23b28f0feb2b50681b0b54539a9b14549aea4f14ac6b27749dfba7bbcd33668"
+      }
+    ],
+    "name": "aetherj/notes-mcp-pro",
+    "publisherDid": "did:web:aetherj.xin:notes-mcp-pro",
+    "sample": "notes-mcp-pro",
+    "snapshotDigest": "c8c332d509ce5fd5aedfd4d5529b95a3cb9deaa4798850033a8dca9b7d71b73f",
+    "version": "1.0.1"
+  },
+  "verdict": "fail"
+}

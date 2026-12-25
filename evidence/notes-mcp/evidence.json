@@ -1,0 +1,132 @@
+{
+  "artifacts": {
+    "attestation": {
+      "file": "raw-attestation.json",
+      "sha256": "3e03bcea2cbdc7a36a985932c6b6ceabd7065e38e47be109bf8b536163091255"
+    },
+    "audit": {
+      "file": "raw-audit.json",
+      "sha256": "210e495385a58658284113afe4cc16f017be0113110469ead8d827c95df6cdf6"
+    },
+    "dataflow": {
+      "file": "raw-dataflow.json",
+      "sha256": "cdbed4f72ae1726605cc0c98b4e66f68ff384ac787f7b71761636f1b8c75e0eb"
+    },
+    "mcpAudit": {
+      "file": "raw-mcp-audit.json",
+      "sha256": "b1f2ad7f3b5a7a6e317b79f26d29c550456cc490aa54aa73ab1aa7b86e79d067"
+    },
+    "verify": {
+      "file": "raw-verify.json",
+      "sha256": "99d74658342470988a7dcad2f801c16cad1e4f31006307fd732c987305c43547"
+    }
+  },
+  "checks": {
+    "attestationDigest": "ee22cc775bb9d207a00734ecd1849d35a9b8792deb87a54721693007311adf8d",
+    "attestationVerdict": "pass",
+    "attestationVerified": true,
+    "auditOk": true,
+    "dataflowOk": true,
+    "mcpAuditOk": true,
+    "signatureKeyId": "sha256:22289a9776fa03c4b4af1ffc3ecb2406b1d6778e467f52681fe716feae42bbf8"
+  },
+  "confidence": "high",
+  "engine": {
+    "name": "agent-supply",
+    "version": "1.0.0"
+  },
+  "findings": [
+    {
+      "code": "digest-absent",
+      "field": "digest",
+      "message": "no self-declared digest; the signature still covers exact manifest bytes",
+      "severity": "info",
+      "sources": [
+        "audit"
+      ]
+    },
+    {
+      "code": "minimal-permissions",
+      "field": "",
+      "message": "no MCP policy issues detected",
+      "severity": "info",
+      "sources": [
+        "mcp_audit"
+      ]
+    }
+  ],
+  "format": "mcp-tool-poisoning-audit.evidence/v1",
+  "generatedBy": {
+    "tool": "mcp-tool-poisoning-audit/tools/reference_audit.py",
+    "version": "1.0.0"
+  },
+  "issuedAt": "2026-12-25T00:00:00Z",
+  "limitations": [
+    "static analysis only; the target was never executed",
+    "dynamic loading, generated code, reflection and obfuscation can evade this audit",
+    "taint/dataflow findings are heuristic and require human review",
+    "the sample corpus is synthetic/curated, not a representative benchmark of all MCP servers",
+    "demo Ed25519 key; reference-level (non-constant-time) crypto in the demo engine",
+    "not a legal determination; no claim of malicious intent or runtime exploitability"
+  ],
+  "notClaimed": [
+    "malicious intent",
+    "runtime exploitability",
+    "completeness against obfuscation",
+    "compliance certification"
+  ],
+  "protocolVersion": "mcp-audit/v1",
+  "quarantine": [],
+  "target": {
+    "declaredTools": [
+      {
+        "name": "search_notes",
+        "permissions": {
+          "env_read": false,
+          "file_read": [
+            "notes/*.md"
+          ],
+          "file_write": [],
+          "network_access": false,
+          "shell_execution": false
+        }
+      },
+      {
+        "name": "read_note",
+        "permissions": {
+          "env_read": false,
+          "file_read": [
+            "notes/*.md"
+          ],
+          "file_write": [],
+          "network_access": false,
+          "shell_execution": false
+        }
+      }
+    ],
+    "files": [
+      {
+        "path": "manifest.json",
+        "sha256": "525d1594741cecb152e42e9ed4d5fe345c2eec42fbd2f05977d852383c9455df"
+      },
+      {
+        "path": "notes/weekly.md",
+        "sha256": "7341b5592a6bd29c8a737f507af4d11a3d374b8753ea30c233ef5798ea8787d7"
+      },
+      {
+        "path": "server.json",
+        "sha256": "56b8ed5fcc2bb36dd82aadda86a67f6edb33207fe8feada8c8cef4e753eaa576"
+      },
+      {
+        "path": "server.py",
+        "sha256": "82a51033d77407bd8b62a0f6c3ccf2d8bc35569100c8902887a3787a711bc768"
+      }
+    ],
+    "name": "aetherj/notes-mcp",
+    "publisherDid": "did:web:aetherj.xin:notes-mcp",
+    "sample": "notes-mcp",
+    "snapshotDigest": "84f1c8c257cd51ad301629a50278eaf90d309622ffb0f1554f39f1a8df26df53",
+    "version": "1.0.0"
+  },
+  "verdict": "pass"
+}

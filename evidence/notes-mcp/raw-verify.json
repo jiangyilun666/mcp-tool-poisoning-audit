@@ -1,0 +1,12 @@
+{
+  "attestation": "raw-attestation.json",
+  "command": "verify-attestation",
+  "digest": "ee22cc775bb9d207a00734ecd1849d35a9b8792deb87a54721693007311adf8d",
+  "exit_code": 0,
+  "key_id": "sha256:22289a9776fa03c4b4af1ffc3ecb2406b1d6778e467f52681fe716feae42bbf8",
+  "ok": true,
+  "public_key": "raw-demo.pub",
+  "reason": "attestation digest and Ed25519 signature verified",
+  "signed": true,
+  "valid": true
+}

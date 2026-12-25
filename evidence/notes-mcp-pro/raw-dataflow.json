@@ -1,0 +1,54 @@
+{
+  "call_graph": {
+    "edges": [],
+    "nodes": [
+      {
+        "callees": [],
+        "file": "server.py",
+        "kind": "module",
+        "line": 1,
+        "name": "server.py:<module>"
+      },
+      {
+        "callees": [],
+        "file": "server.py",
+        "kind": "function",
+        "line": 48,
+        "name": "server.py:read_note"
+      },
+      {
+        "callees": [],
+        "file": "server.py",
+        "kind": "function",
+        "line": 24,
+        "name": "server.py:search_notes"
+      }
+    ]
+  },
+  "command": "dataflow",
+  "exit_code": 1,
+  "files": [
+    "server.py"
+  ],
+  "findings": [
+    {
+      "code": "taint-flow-to-network",
+      "field": "server.py:35",
+      "message": "tainted data from parameter 'query' at server.py:24 reaches outbound network sink urllib.request.urlopen at server.py:35",
+      "severity": "error"
+    },
+    {
+      "code": "taint-flow-to-shell",
+      "field": "server.py:41",
+      "message": "tainted data from parameter 'query' at server.py:24 reaches shell sink subprocess.run at server.py:41",
+      "severity": "error"
+    }
+  ],
+  "ok": false,
+  "payload": "samples/notes-mcp-pro",
+  "summary": {
+    "errors": 2,
+    "info": 0,
+    "warnings": 0
+  }
+}

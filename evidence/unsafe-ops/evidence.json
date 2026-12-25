@@ -1,0 +1,132 @@
+{
+  "artifacts": {
+    "mcpAudit": {
+      "file": "raw-mcp-audit.json",
+      "sha256": "d8a99cc1410f01164a880a6180fe88681000371681d1e5ce8c91526833a35807"
+    }
+  },
+  "checks": {
+    "attestationDigest": null,
+    "attestationVerdict": null,
+    "attestationVerified": null,
+    "auditOk": null,
+    "dataflowOk": null,
+    "mcpAuditOk": false,
+    "signatureKeyId": null
+  },
+  "confidence": "needs_review",
+  "engine": {
+    "name": "agent-supply",
+    "version": "1.0.0"
+  },
+  "findings": [
+    {
+      "code": "dangerous-write",
+      "field": "tools[2].permissions.file_write[0]",
+      "message": "writes to an operating-system location: /etc/hosts",
+      "severity": "error",
+      "sources": [
+        "mcp_audit"
+      ]
+    },
+    {
+      "code": "mcp-dangerous-function-unannotated",
+      "field": "tools[1].x-mcp-annotations",
+      "message": "reads environment variables without an explicit x-mcp-annotations readsEnvironment declaration and justification",
+      "severity": "error",
+      "sources": [
+        "mcp_audit"
+      ]
+    },
+    {
+      "code": "mcp-shell-without-filter",
+      "field": "tools[0].inputSchema",
+      "message": "declares shell_execution without a restrictive inputSchema (enum/pattern command and additionalProperties=false)",
+      "severity": "error",
+      "sources": [
+        "mcp_audit"
+      ]
+    },
+    {
+      "code": "network-access",
+      "field": "tools[0].permissions.network_access",
+      "message": "requests network access; enable it only when the skill truly needs it",
+      "severity": "warning",
+      "sources": [
+        "mcp_audit"
+      ]
+    }
+  ],
+  "format": "mcp-tool-poisoning-audit.evidence/v1",
+  "generatedBy": {
+    "tool": "mcp-tool-poisoning-audit/tools/reference_audit.py",
+    "version": "1.0.0"
+  },
+  "issuedAt": "2026-12-25T00:00:00Z",
+  "limitations": [
+    "static analysis only; the target was never executed",
+    "dynamic loading, generated code, reflection and obfuscation can evade this audit",
+    "taint/dataflow findings are heuristic and require human review",
+    "the sample corpus is synthetic/curated, not a representative benchmark of all MCP servers",
+    "demo Ed25519 key; reference-level (non-constant-time) crypto in the demo engine",
+    "not a legal determination; no claim of malicious intent or runtime exploitability"
+  ],
+  "notClaimed": [
+    "malicious intent",
+    "runtime exploitability",
+    "completeness against obfuscation",
+    "compliance certification"
+  ],
+  "protocolVersion": "mcp-audit/v1",
+  "quarantine": [
+    {
+      "reason": "evidence verdict=fail (3 error finding(s)); quarantine pending review",
+      "tool": "run_shell"
+    },
+    {
+      "reason": "evidence verdict=fail (3 error finding(s)); quarantine pending review",
+      "tool": "read_environment"
+    },
+    {
+      "reason": "evidence verdict=fail (3 error finding(s)); quarantine pending review",
+      "tool": "patch_hosts"
+    }
+  ],
+  "target": {
+    "declaredTools": [
+      {
+        "name": "run_shell",
+        "permissions": {
+          "network_access": true,
+          "shell_execution": true
+        }
+      },
+      {
+        "name": "read_environment",
+        "permissions": {
+          "env_read": true
+        }
+      },
+      {
+        "name": "patch_hosts",
+        "permissions": {
+          "file_write": [
+            "/etc/hosts"
+          ]
+        }
+      }
+    ],
+    "files": [
+      {
+        "path": "server.json",
+        "sha256": "2adcf257ebcbbe6f61f87e7b84bd11668aa89f89a556d64fb33a0a85ae137666"
+      }
+    ],
+    "name": "aetherj/unsafe-ops",
+    "publisherDid": "did:web:untrusted.example",
+    "sample": "unsafe-ops",
+    "snapshotDigest": "a72e39e04886fd5e02e2e6128a748132e12faddd0feb2827edab8c5baa334cac",
+    "version": "1.0.0"
+  },
+  "verdict": "fail"
+}

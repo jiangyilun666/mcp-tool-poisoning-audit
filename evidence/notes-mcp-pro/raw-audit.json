@@ -1,0 +1,82 @@
+{
+  "command": "audit",
+  "exit_code": 1,
+  "findings": [
+    {
+      "code": "ast-network-access",
+      "field": "server.py:17",
+      "message": "source uses networking but manifest declares network_access=false: import urllib.request in server.py:17",
+      "severity": "error"
+    },
+    {
+      "code": "ast-shell-execution",
+      "field": "server.py:16",
+      "message": "source uses shell execution but manifest declares shell_execution=false: import subprocess in server.py:16",
+      "severity": "error"
+    },
+    {
+      "code": "taint-flow-to-network",
+      "field": "server.py:35",
+      "message": "tainted data from parameter 'query' at server.py:24 reaches outbound network sink urllib.request.urlopen at server.py:35",
+      "severity": "error"
+    },
+    {
+      "code": "taint-flow-to-shell",
+      "field": "server.py:41",
+      "message": "tainted data from parameter 'query' at server.py:24 reaches shell sink subprocess.run at server.py:41",
+      "severity": "error"
+    },
+    {
+      "code": "digest-absent",
+      "field": "digest",
+      "message": "no self-declared digest; the signature still covers exact manifest bytes",
+      "severity": "info"
+    }
+  ],
+  "mismatches": [
+    {
+      "code": "ast-shell-execution",
+      "field": "server.py:16",
+      "message": "source uses shell execution but manifest declares shell_execution=false: import subprocess in server.py:16",
+      "severity": "error"
+    },
+    {
+      "code": "ast-network-access",
+      "field": "server.py:17",
+      "message": "source uses networking but manifest declares network_access=false: import urllib.request in server.py:17",
+      "severity": "error"
+    }
+  ],
+  "ok": false,
+  "payload": "samples/notes-mcp-pro",
+  "sandbox_policy_hint": {
+    "denied_capabilities": [
+      "network",
+      "shell"
+    ],
+    "filesystem": {
+      "read_only": [
+        "notes/*.md"
+      ],
+      "write": []
+    },
+    "network": {
+      "enabled": false
+    },
+    "shell": {
+      "enabled": false
+    },
+    "source": "manifest+ast",
+    "version": 1
+  },
+  "subject": {
+    "name": "notes-mcp-pro",
+    "type": "manifest",
+    "version": "1.0.1"
+  },
+  "summary": {
+    "errors": 4,
+    "info": 1,
+    "warnings": 0
+  }
+}
