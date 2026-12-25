@@ -47,7 +47,7 @@ evidence-backed hypotheses for review, not proof of malicious intent.
   bytes and runs the local static engine.
 - **I4 (determinism):** same snapshot + same engine version + same `issuedAt` +
   same key → identical outputs (`issuedAt` is an explicit input).
-- **I5 (honesty):** every pack lists `limitations` and `not_claimed`; absence of
+- **I5 (honesty):** every pack lists `limitations` and `notClaimed`; absence of
   a finding is not proof of safety.
 
 ## 3. Verdict, severity, confidence
@@ -63,7 +63,7 @@ evidence-backed hypotheses for review, not proof of malicious intent.
   attestation verifies and the snapshot digest matches; `needs_review` when a
   finding is heuristic (taint/dataflow) or the snapshot/attestation cannot be
   re-verified. Reports must keep taint findings explicitly labelled heuristic.
-- **Not claimed:** malicious intent, runtime exploitability, completeness against
+- **Not claimed (`notClaimed`):** malicious intent, runtime exploitability, completeness against
   obfuscation/dynamic loading, compliance with any framework, or that the tool
   is unsafe to run in a sandbox.
 
@@ -101,7 +101,7 @@ evidence-backed hypotheses for review, not proof of malicious intent.
     "verify": {"file": "raw-verify.json", "sha256": "<sha256>"}
   },
   "limitations": ["static analysis; no target execution", "..."],
-  "not_claimed": ["malicious intent", "runtime exploitability", "..."],
+  "notClaimed": ["malicious intent", "runtime exploitability", "..."],
   "generatedBy": {"tool": "mcp-tool-poisoning-audit reference_audit", "version": "1.0.0"}
 }
 ```
