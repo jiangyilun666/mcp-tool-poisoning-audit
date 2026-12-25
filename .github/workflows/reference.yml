@@ -1,0 +1,50 @@
+name: Reference implementation tests
+
+on:
+  push:
+    branches: [root]
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Clone pinned engine (agent-supply)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: jiangyilun666/agent-supply
+          path: .engine/agent-supply
+          persist-credentials: false
+      - name: Reference tests (engine from checkout)
+        env:
+          AGENT_SUPPLY_SRC: .engine/agent-supply/src
+        run: |
+          python3 -m unittest discover -s tests -v
+      - name: Verify committed evidence packs
+        env:
+          AGENT_SUPPLY_SRC: .engine/agent-supply/src
+        run: |
+          for s in notes-mcp notes-mcp-pro; do
+            python3 tools/verify_evidence.py --evidence evidence/$s/evidence.json --snapshot samples/$s --public-key results/keys/demo.pub --json
+          done
+          python3 tools/verify_evidence.py --evidence evidence/unsafe-ops/evidence.json --snapshot samples/unsafe-ops --json
+      - name: Regenerate reference evidence deterministically (compare verdict/quarantine)
+        env:
+          AGENT_SUPPLY_SRC: .engine/agent-supply/src
+        run: |
+          python3 tools/reference_audit.py --sample notes-mcp-pro --out /tmp/regen
+          python3 - <<'PY'
+          import json
+          a=json.load(open('evidence/notes-mcp-pro/evidence.json'))
+          b=json.load(open('/tmp/regen/evidence.json'))
+          for k in ('verdict','quarantine','findings','target'):
+              assert a[k]==b[k], k
+          print('deterministic verdict/quarantine/findings/target OK')
+          PY
