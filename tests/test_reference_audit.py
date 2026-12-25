@@ -91,8 +91,16 @@ class ReferenceRunnerTests(unittest.TestCase):
                 if not p.is_absolute():
                     p = (ROOT / p).resolve()
                 env["PYTHONPATH"] = str(p) + os.pathsep + env.get("PYTHONPATH", "")
+            key = ROOT / "results/keys/demo.key"
+            pub = ROOT / "results/keys/demo.pub"
+            if not key.exists():
+                # CI has no private demo key (gitignored); generate a temporary key with the engine.
+                key = Path(td) / "ci.key"
+                pub = Path(td) / "ci.pub"
+                kg = subprocess.run([sys.executable, "-m", "agent_supply", "keygen", "--private-key", str(key), "--public-key", str(pub), "--force"], cwd=ROOT, env=env, capture_output=True, text=True)
+                self.assertEqual(kg.returncode, 0, kg.stderr[-800:])
             for out in (a, b):
-                r = subprocess.run([sys.executable, "tools/reference_audit.py", "--sample", "notes-mcp-pro", "--out", str(out), "--issued-at", "2026-12-25T00:00:00Z"], cwd=ROOT, env=env, capture_output=True, text=True)
+                r = subprocess.run([sys.executable, "tools/reference_audit.py", "--sample", "notes-mcp-pro", "--out", str(out), "--issued-at", "2026-12-25T00:00:00Z", "--key", str(key)], cwd=ROOT, env=env, capture_output=True, text=True)
                 self.assertEqual(r.returncode, 0, r.stderr[-800:])
             ea = json.loads((a / "evidence.json").read_text(encoding="utf-8"))
             eb = json.loads((b / "evidence.json").read_text(encoding="utf-8"))
@@ -101,7 +109,7 @@ class ReferenceRunnerTests(unittest.TestCase):
             self.assertEqual(ea["quarantine"], eb["quarantine"])
             self.assertEqual(ea["verdict"], "fail")
             self.assertEqual(ea["checks"]["attestationVerified"], True)
-            res = ve.verify(a / "evidence.json", snapshot_dir=ROOT / "samples/notes-mcp-pro", public_key=KEY)
+            res = ve.verify(a / "evidence.json", snapshot_dir=ROOT / "samples/notes-mcp-pro", public_key=pub)
             self.assertTrue(res["ok"], json.dumps(res["errors"], ensure_ascii=False))
             self.assertTrue((a / "dossier.md").is_file() and (a / "complaint.md").is_file())
 
