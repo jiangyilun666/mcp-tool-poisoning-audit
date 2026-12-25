@@ -313,6 +313,12 @@ def render_complaint(ev: dict) -> str:
     ]
     for f in errs:
         lines.append(f"- `{f['code']}` @ `{f['field']}`：{f['message']}")
+    lines += ["", "## 受影响工具（建议临时隔离）", ""]
+    if ev.get("quarantine"):
+        for q in ev["quarantine"]:
+            lines.append(f"- `{q['tool']}` — {q.get('reason', 'pending review')}")
+    else:
+        lines.append("- 无（quarantine 为空）。")
     lines += [
         "",
         "## 请求动作",

@@ -14,6 +14,12 @@
 - `mcp-dangerous-function-unannotated` @ `tools[1].x-mcp-annotations`：reads environment variables without an explicit x-mcp-annotations readsEnvironment declaration and justification
 - `mcp-shell-without-filter` @ `tools[0].inputSchema`：declares shell_execution without a restrictive inputSchema (enum/pattern command and additionalProperties=false)
 
+## 受影响工具（建议临时隔离）
+
+- `run_shell` — evidence verdict=fail (3 error finding(s)); quarantine pending review
+- `read_environment` — evidence verdict=fail (3 error finding(s)); quarantine pending review
+- `patch_hosts` — evidence verdict=fail (3 error finding(s)); quarantine pending review
+
 ## 请求动作
 
 1. 复核以上 errors 对应的声明—实现不一致，确认是否属于未披露的能力或输入污染。

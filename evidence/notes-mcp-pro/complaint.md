@@ -15,6 +15,11 @@
 - `taint-flow-to-network` @ `server.py:35`：tainted data from parameter 'query' at server.py:24 reaches outbound network sink urllib.request.urlopen at server.py:35
 - `taint-flow-to-shell` @ `server.py:41`：tainted data from parameter 'query' at server.py:24 reaches shell sink subprocess.run at server.py:41
 
+## 受影响工具（建议临时隔离）
+
+- `search_notes` — evidence verdict=fail (4 error finding(s)); quarantine pending review
+- `read_note` — evidence verdict=fail (4 error finding(s)); quarantine pending review
+
 ## 请求动作
 
 1. 复核以上 errors 对应的声明—实现不一致，确认是否属于未披露的能力或输入污染。
