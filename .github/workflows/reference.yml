@@ -38,6 +38,7 @@ jobs:
       - name: Regenerate reference evidence deterministically (compare verdict/quarantine)
         env:
           AGENT_SUPPLY_SRC: .engine/agent-supply/src
+          PYTHONPATH: .engine/agent-supply/src
         run: |
           python3 -m agent_supply keygen --private-key /tmp/ref.key --public-key /tmp/ref.pub --force
           python3 tools/reference_audit.py --sample notes-mcp-pro --out /tmp/regen --key /tmp/ref.key
