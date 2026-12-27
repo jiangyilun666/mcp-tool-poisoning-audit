@@ -122,7 +122,7 @@ def main() -> int:
     ok = all(gates.values())
     result = {
         "format": "mcp-tool-poisoning-audit.benchmark-result/v1",
-        "engine": "agent-supply 1.0.0",
+        "engine": "agent-supply 1.0.1",
         "corpus": "bench/corpus.json",
         "thresholds": THRESHOLDS,
         "metrics": metrics,

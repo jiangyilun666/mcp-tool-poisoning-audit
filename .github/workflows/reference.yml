@@ -26,7 +26,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: jiangyilun666/agent-supply
-          ref: cf108909f47e11866bdbd51d1362fa32ebb8e70c
+          ref: 0588d96db8a11d6c3664f028cc85bb6849c8934f
           path: .engine/agent-supply
           persist-credentials: false
       - name: Reference tests (engine from checkout)

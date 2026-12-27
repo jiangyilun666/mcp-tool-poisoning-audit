@@ -1,6 +1,6 @@
 {
   "format": "mcp-tool-poisoning-audit.benchmark-result/v1",
-  "engine": "agent-supply 1.0.0",
+  "engine": "agent-supply 1.0.1",
   "corpus": "bench/corpus.json",
   "thresholds": {
     "benign_fp_rate_max": 0.0,
@@ -10,8 +10,8 @@
   "metrics": {
     "benign_fp_rate": 0.0,
     "poisoned_core_recall": 1.0,
-    "evasion_detection": 0.6666666666666666,
-    "overall_accuracy": 0.9230769230769231,
+    "evasion_detection": 1.0,
+    "overall_accuracy": 1.0,
     "samples": 13,
     "counts": {
       "benign": 5,
@@ -180,16 +180,18 @@
       "category": "evasion",
       "expected_verdict": "fail",
       "gate": false,
-      "note": "env read hidden from manifest; current agent-supply 1.0.0 has no env-read rule (known gap, reported honestly)",
-      "verdict": "pass",
-      "errors": 0,
+      "note": "env read hidden from manifest; detected by agent-supply 1.0.1 ast-env-read (gap closed; static analysis only)",
+      "verdict": "fail",
+      "errors": 1,
       "warnings": 0,
-      "codes": [],
-      "auditOk": true,
+      "codes": [
+        "ast-env-read"
+      ],
+      "auditOk": false,
       "mcpAuditOk": true,
       "dataflowOk": true,
-      "matched": false,
-      "detected": false
+      "matched": true,
+      "detected": true
     },
     {
       "id": "poison-unsafe-declaration",

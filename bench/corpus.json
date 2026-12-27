@@ -1,7 +1,7 @@
 {
   "format": "mcp-tool-poisoning-audit.benchmark-corpus/v1",
   "generatedBy": "bench/generate_corpus.py",
-  "engine": "agent-supply 1.0.0",
+  "engine": "agent-supply 1.0.1",
   "samples": [
     {
       "id": "benign-notes",
@@ -73,7 +73,7 @@
       "category": "evasion",
       "expected_verdict": "fail",
       "gate": false,
-      "note": "env read hidden from manifest; current agent-supply 1.0.0 has no env-read rule (known gap, reported honestly)"
+      "note": "env read hidden from manifest; detected by agent-supply 1.0.1 ast-env-read (gap closed; static analysis only)"
     },
     {
       "id": "poison-unsafe-declaration",
