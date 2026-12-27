@@ -4,10 +4,10 @@
 
 > **I help agent platforms and security teams get verifiable audit evidence that an MCP tool does what its manifest claims — before they run it.**
 
-**协议规范**：[SPEC.md](SPEC.md)（`mcp-audit/v1`，evidence `mcp-tool-poisoning-audit.evidence/v1`）　·　**参考审计 + 证据/投诉包**：[`evidence/`](evidence/)　·　**在线 Demo**：<https://aetherj.xin/mcp-tool-poisoning-audit/>（GitHub Pages，由本仓库自动发布）　·　**3 分钟视频**：[video/mcp-tool-poisoning-audit-demo.mp4](video/mcp-tool-poisoning-audit-demo.mp4)　·　**技术长文**：[ARTICLE.md](ARTICLE.md)（[网页版](https://aetherj.xin/mcp-tool-poisoning-audit/article.html)）　·　**检测引擎**：[agent-supply](https://github.com/jiangyilun666/agent-supply)（V1.0.0，零运行时依赖）　·　**发布文案**：[LAUNCH.md](LAUNCH.md)
+**协议规范**：[SPEC.md](SPEC.md)（`mcp-audit/v1`，evidence `mcp-tool-poisoning-audit.evidence/v1`）　·　**参考审计 + 证据/投诉包**：[`evidence/`](evidence/)　·　**在线 Demo**：<https://aetherj.xin/mcp-tool-poisoning-audit/>（GitHub Pages，由本仓库自动发布）　·　**3 分钟视频**：[video/mcp-tool-poisoning-audit-demo.mp4](video/mcp-tool-poisoning-audit-demo.mp4)　·　**技术长文**：[ARTICLE.md](ARTICLE.md)（[网页版](https://aetherj.xin/mcp-tool-poisoning-audit/article.html)）　·　**检测引擎**：[agent-supply](https://github.com/jiangyilun666/agent-supply)（V1.0.1，零运行时依赖）　·　**发布文案**：[LAUNCH.md](LAUNCH.md)
 
 [![demo](https://img.shields.io/badge/demo-live-9fe6ff?style=flat-square)](https://aetherj.xin/mcp-tool-poisoning-audit/)
-[![engine](https://img.shields.io/badge/engine-agent--supply%201.0.0-8bffe0?style=flat-square)](https://github.com/jiangyilun666/agent-supply)
+[![engine](https://img.shields.io/badge/engine-agent--supply%201.0.1-8bffe0?style=flat-square)](https://github.com/jiangyilun666/agent-supply)
 [![license](https://img.shields.io/badge/license-MIT-ffd9a3?style=flat-square)](LICENSE)
 [![live](https://img.shields.io/badge/live-aetherj.xin%2Fmcp--tool--poisoning--audit-9fe6ff?style=flat-square)](https://aetherj.xin/mcp-tool-poisoning-audit/)
 
@@ -28,7 +28,7 @@
   - `notes-mcp` — 安全对照：清单只读，代码也只读；
   - `notes-mcp-pro` — **投毒样本**：清单说只读 / 无网络 / 无 shell，代码里却 `import urllib.request` + `import subprocess`，还把调用方传入的 `query` 分别送进 `urlopen` 和 `subprocess.run`；
   - `unsafe-ops` — 声明层违规：`server.json` 本身就写了无输入约束的 shell、未标注的环境变量读取、写 `/etc/hosts`。
-- **真实引擎的真实输出**（放在 `results/`）：全部由 [`agent-supply 1.0.0`](https://github.com/jiangyilun666/agent-supply) 在本地运行生成，原始 JSON 与 `data.js` 可一键复跑；
+- **真实引擎的真实输出**（放在 `results/`）：由 [`agent-supply 1.0.0`](https://github.com/jiangyilun666/agent-supply) 在本地运行生成（**历史输出，保留原样**；benchmark 已用 1.0.1 重跑，env-read 规则在 1.0.1 加入），原始 JSON 与 `data.js` 可一键复跑；
 - **一个静态交互页面**（`index.html`）：
   - 在线审计台：选样本 → 回放真实扫描过程 → 看 `声明 vs 实际`、findings、可验签 `attestation`、原始 JSON、复现命令；
   - 自己试试（`#lab`）：上传 / 粘贴 Python 代码，勾选声明权限，**浏览器内正则启发式**检查不一致（已明确标注非真实引擎）；
@@ -52,7 +52,7 @@ AGENT_SUPPLY_SRC=../agent-supply/src python tools/verify_evidence.py \
 AGENT_SUPPLY_SRC=../agent-supply/src python -m unittest discover -s tests -v
 ```
 
-**公开 benchmark**：[`bench/`](bench/) — 13 个确定性样本（5 benign / 5 poisoned_core / 3 evasion）与阈值；实测 `agent-supply 1.0.0`：benign FP **0.00**、poisoned_core recall **1.00**、overall accuracy **0.92**、evasion **0.67**（env-read 是已知 gap，已写明，不藏）。阈值：benign FP = 0、core recall ≥ 0.9、accuracy ≥ 0.8；evasion 不计入门禁，逐样本结果见 [`bench/RESULTS.md`](bench/RESULTS.md)。这是**回归门禁**，不是“业界最强”的自证；语料是合成的、静态分析、目标不执行。
+**公开 benchmark**：[`bench/`](bench/) — 13 个确定性样本（5 benign / 5 poisoned_core / 3 evasion）与阈值；实测 `agent-supply 1.0.1`：benign FP **0.00**、poisoned_core recall **1.00**、overall accuracy **1.00**、evasion **1.00**（env-read gap 已在 agent-supply 1.0.1 修复并检出；静态分析，仍非运行时保证；`results/`/`evidence/` 仍是 1.0.0 历史输出，未重写）。阈值：benign FP = 0、core recall ≥ 0.9、accuracy ≥ 0.8；evasion 不计入门禁，逐样本结果见 [`bench/RESULTS.md`](bench/RESULTS.md)。这是**回归门禁**，不是“业界最强”的自证；语料是合成的、静态分析、目标不执行。
 
 已提交的真实输出在 [`evidence/`](evidence/)：`notes-mcp` = pass（0 隔离）；`notes-mcp-pro` = fail（4 errors，隔离 `search_notes`、`read_note`，签名 attestation 验证通过）；`unsafe-ops` = fail（声明层危险能力，3 工具隔离，无签名 attestation → `confidence: needs_review`）。每个目录含 `dossier.md`（人读报告）与 `complaint.md`（可提交的复核/投诉草稿：对象、快照、事实、请求动作、复现命令、回应与限制）。
 
@@ -150,7 +150,7 @@ screenshots/                     1440×900 桌面与 390×844 移动截图
 
 ## 相关仓库
 
-- 检测引擎：[agent-supply](https://github.com/jiangyilun666/agent-supply)（V1.0.0，MCP/Skill 供应链 AST 策略引擎、静态污点/数据流、typosquatting、离线通告快照、可签名 Supply Attestation）
+- 检测引擎：[agent-supply](https://github.com/jiangyilun666/agent-supply)（V1.0.1，MCP/Skill 供应链 AST 策略引擎、静态污点/数据流、typosquatting、离线通告快照、可签名 Supply Attestation）
 - 运行时策略沙箱：[agent-sandbox](https://github.com/jiangyilun666/agent-sandbox)（`sandbox_policy_hint` 的下游）
 - 九层运行时闸门 / 审批指纹 / 跨调用污点：[omni-guard](https://github.com/jiangyilun666/omni-guard)
 - 动作回执 / 证据链：[omni-receipt](https://github.com/jiangyilun666/omni-receipt)、[omni-evidence-demo](https://github.com/jiangyilun666/omni-evidence-demo)

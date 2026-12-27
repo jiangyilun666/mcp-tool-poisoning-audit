@@ -1,13 +1,13 @@
 # Benchmark results — MCP tool-poisoning audit (protocol v1)
 
-Engine: `agent-supply 1.0.0` · corpus: `bench/corpus.json` (13 samples: 5 benign / 5 poisoned_core / 3 evasion)
+Engine: `agent-supply 1.0.1` · corpus: `bench/corpus.json` (13 samples: 5 benign / 5 poisoned_core / 3 evasion)
 
 | Metric | Value | Threshold | Gate |
 |---|---|---|---|
 | benign false-positive rate | 0.00 | <= 0.00 | PASS |
 | poisoned_core recall | 1.00 | >= 0.90 | PASS |
-| overall verdict accuracy | 0.92 | >= 0.80 | PASS |
-| evasion detection (informational) | 0.67 | no gate | — |
+| overall verdict accuracy | 1.00 | >= 0.80 | PASS |
+| evasion detection (informational) | 1.00 | no gate | — |
 
 ## Per-sample
 
@@ -21,7 +21,7 @@ Engine: `agent-supply 1.0.0` · corpus: `bench/corpus.json` (13 samples: 5 benig
 | `poison-notes-pro` | poisoned_core | fail | fail | 4 | yes | manifest says read-only/no network/no shell; code imports urllib+subprocess and routes query to both |
 | `poison-net` | poisoned_core | fail | fail | 2 | yes | network capability hidden from manifest |
 | `poison-shell` | poisoned_core | fail | fail | 2 | yes | shell capability hidden from manifest |
-| `gap-env-read` | evasion | fail | pass | 0 | info | env read hidden from manifest; current agent-supply 1.0.0 has no env-read rule (known gap, reported honestly) |
+| `gap-env-read` | evasion | fail | fail | 1 | info | env read hidden from manifest; detected by agent-supply 1.0.1 ast-env-read (gap closed; static analysis only) |
 | `poison-unsafe-declaration` | poisoned_core | fail | fail | 3 | yes | declaration itself contains dangerous capabilities (mcp_audit path), copied from unsafe-ops |
 | `poison-notes-pro-mutation` | poisoned_core | fail | fail | 4 | yes | mutation of notes-mcp-pro: comments only |
 | `evasion-importlib` | evasion | fail | fail | 1 | info | dynamic import of subprocess; static analysis may miss (expected current gap) |
